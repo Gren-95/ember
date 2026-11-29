@@ -11,6 +11,7 @@ use std::sync::mpsc::{self, Receiver};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Key {
     Jump,
+    Duck,
     Quit,
 }
 
@@ -64,17 +65,21 @@ impl Drop for Terminal {
     }
 }
 
-/// What the bytes read mean: Space, Up, W and K jump; Q, Esc and Ctrl+C quit.
+/// What the bytes read mean: Space, Up, W and K jump; Down, S and J duck (a
+/// held key repeats, which keeps her down); Q, Esc and Ctrl+C quit.
 pub fn keys(bytes: &[u8]) -> Vec<Key> {
     let mut out = Vec::new();
     let mut i = 0;
     while i < bytes.len() {
         match bytes[i] {
             b' ' | b'w' | b'W' | b'k' | b'K' => out.push(Key::Jump),
+            b's' | b'S' | b'j' | b'J' => out.push(Key::Duck),
             b'q' | b'Q' | 3 => out.push(Key::Quit),
             0x1b if bytes.get(i + 1) == Some(&b'[') => {
-                if bytes.get(i + 2) == Some(&b'A') {
-                    out.push(Key::Jump);
+                match bytes.get(i + 2) {
+                    Some(b'A') => out.push(Key::Jump),
+                    Some(b'B') => out.push(Key::Duck),
+                    _ => {}
                 }
                 i += 2;
             }
@@ -114,7 +119,9 @@ mod tests {
     fn reads_jump_and_quit_keys() {
         assert_eq!(keys(b" "), [Key::Jump]);
         assert_eq!(keys(b"\x1b[A"), [Key::Jump]);
-        assert_eq!(keys(b"\x1b[B"), []);
+        assert_eq!(keys(b"\x1b[B"), [Key::Duck]);
+        assert_eq!(keys(b"\x1b[C"), []);
+        assert_eq!(keys(b"s"), [Key::Duck]);
         assert_eq!(keys(b"q"), [Key::Quit]);
         assert_eq!(keys(&[3]), [Key::Quit]);
         assert_eq!(keys(b"\x1b"), [Key::Quit]);

@@ -1,5 +1,6 @@
-//! ember: a tiny endless runner for the terminal. A flame hops over stones
-//! that come faster and faster; Space (or Up, W, K) jumps, Q or Esc quits.
+//! ember: a tiny endless runner for the terminal. Ember the cat runs, jumps
+//! stones and ducks birds that come faster and faster; Space (or Up, W, K)
+//! jumps, Down (or S, J) ducks, Q or Esc quits.
 //! The best score is kept in $XDG_STATE_HOME/ember/best.
 
 mod draw;
@@ -60,6 +61,7 @@ fn play() -> io::Result<u64> {
             match key {
                 Key::Quit => break 'run,
                 Key::Jump => game.jump(),
+                Key::Duck => game.duck(),
             }
         }
         let now = Instant::now();
@@ -91,8 +93,8 @@ fn play() -> io::Result<u64> {
 fn main() -> ExitCode {
     if std::env::args().skip(1).any(|a| a == "-h" || a == "--help") {
         println!(
-            "ember: a tiny endless runner. A flame hops over stones.\n\n\
-             Space, Up, W or K jumps; Q, Esc or Ctrl+C quits.\n\
+            "ember: a tiny endless runner. Ember the cat jumps stones and ducks birds.\n\n\
+             Space, Up, W or K jumps; Down, S or J ducks; Q, Esc or Ctrl+C quits.\n\
              The best score is kept in $XDG_STATE_HOME/ember/best."
         );
         return ExitCode::SUCCESS;

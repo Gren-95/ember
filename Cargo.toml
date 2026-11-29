@@ -2,8 +2,9 @@
 name = "ember"
 version = "0.1.0"
 edition = "2024"
-description = "A tiny endless runner for the terminal: a flame hops over stones"
+description = "A tiny endless runner for the terminal: Ember the cat jumps stones and ducks birds"
 license = "MIT"
+repository = "https://github.com/Gren-95/ember"
 publish = false
 
 [dependencies]
