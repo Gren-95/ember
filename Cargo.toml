@@ -1,0 +1,13 @@
+[package]
+name = "ember"
+version = "0.1.0"
+edition = "2024"
+description = "A tiny endless runner for the terminal: a flame hops over stones"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.release]
+lto = "thin"
+strip = true
