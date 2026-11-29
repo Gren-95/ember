@@ -7,15 +7,7 @@ A tiny endless runner for the terminal. Ember the cat jumps stones and
 ducks birds that come faster and faster. Plain Rust with no crates; it draws
 with terminal escape codes and reads keys through `stty`.
 
-```
-                                                     HI 00265  00197
-
-      ▲ ▲                                   \^/
-     (•ω•)
-      ╯  ╯           █          █         ██
-────────────────────────────────────────────────────────────────────
-         ·                       ·         ·
-```
+![ember: Ember the cat mid-jump over a stone, with a bird coming](docs/ember.png)
 
 ## Play
 
